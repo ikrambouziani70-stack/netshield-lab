@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NetShield Lab — Outils Réseau & Cyber 100% Gratuits (IPv4, Mots de passe)</title>
+  <meta name="description" content="Calcule tes sous-réseaux IPv4/CIDR, teste la force de tes mots de passe et génère des mots de passe incassables. 100% local, zéro pub.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <header>
+      <div class="badge">100 % Local · Zéro Pub · Gratuit</div>
+      <h1>NetShield <span>Lab</span></h1>
+      <p class="subtitle">Tes outils réseau & cybersécurité en un clic. Rien n'est envoyé sur aucun serveur.</p>
+    </header>
+
+    <main class="grid">
+      <!-- Outil 1 : Calculateur CIDR / IPv4 -->
+      <section class="card">
+        <div class="card-header">
+          <span class="pill">Réseau</span>
+          <h2>Calculateur IPv4 / CIDR</h2>
+        </div>
+        <label for="cidrInput">Adresse IP / Masque (ex : 192.168.1.0/24)</label>
+        <div class="input-row">
+          <input type="text" id="cidrInput" value="192.168.1.0/24" placeholder="192.168.1.0/24" spellcheck="false">
+          <button id="calcBtn" class="btn-primary">Calculer</button>
+        </div>
+        <div class="presets">
+          <button type="button" class="chip" data-cidr="192.168.1.0/24">/24</button>
+          <button type="button" class="chip" data-cidr="10.0.0.0/16">/16</button>
+          <button type="button" class="chip" data-cidr="172.16.0.0/28">/28</button>
+          <button type="button" class="chip" data-cidr="192.168.10.0/30">/30</button>
+        </div>
+        <div id="cidrResult" class="result-box"></div>
+      </section>
+
+      <!-- Outil 2 : Vérificateur de Mot de Passe -->
+      <section class="card">
+        <div class="card-header">
+          <span class="pill pill-green">Sécurité</span>
+          <h2>Testeur de Mot de Passe</h2>
+        </div>
+        <label for="pwdInput">Teste la solidité de ton mot de passe en direct</label>
+        <input type="text" id="pwdInput" placeholder="Tape ou colle un mot de passe..." spellcheck="false" autocomplete="off">
+        <div class="strength-bar">
+          <div id="strengthFill"></div>
+        </div>
+        <div id="pwdResult" class="result-box">
+          <span class="muted">En attente d'un mot de passe à analyser...</span>
+        </div>
+      </section>
+
+      <!-- Outil 3 : Générateur de Mot de Passe -->
+      <section class="card card-wide">
+        <div class="card-header">
+          <span class="pill pill-purple">Générateur</span>
+          <h2>Créer un Mot de Passe Incassable</h2>
+        </div>
+        <div class="gen-controls">
+          <div class="slider-group">
+            <label for="lengthRange">Longueur : <strong id="lengthVal">16</strong> caractères</label>
+            <input type="range" id="lengthRange" min="8" max="32" value="16">
+          </div>
+          <div class="checks">
+            <label><input type="checkbox" id="optUpper" checked> Majuscules (A-Z)</label>
+            <label><input type="checkbox" id="optNum" checked> Chiffres (0-9)</label>
+            <label><input type="checkbox" id="optSym" checked> Symboles (!@#)</label>
+          </div>
+        </div>
+        <div class="gen-output">
+          <input type="text" id="genResult" readonly value="Clique sur Générer" spellcheck="false">
+          <button id="copyBtn" class="btn-secondary">Copier</button>
+          <button id="genBtn" class="btn-primary">Générer</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Fait par <strong>Ikram</strong> · Projet Cyber & Réseau — 100 % côté client (JavaScript pur).</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
